@@ -21,7 +21,13 @@ $ git commit -m "3-CRUD-homework"
 $ git push		
 ```
 ```bash
-$ git status
+$ git add .
+```
+```bash
+$ git commit -m "Git-seminar"
+```
+```bash
+$ git push
 ```
 
 ## Git의 기초
