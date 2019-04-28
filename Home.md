@@ -20,6 +20,9 @@ $ git add .
 $ git commit -m "3-CRUD-homework"
 $ git push		
 ```
+```bash
+$ git status
+```
 
 ## Git의 기초
 [Git은 뭐고 Github은 뭔가요? - YouTube](https://www.youtube.com/watch?v=Bd35Ze7-dIw)
