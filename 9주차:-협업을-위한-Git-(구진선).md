@@ -232,7 +232,8 @@ git git branch -d jinsun[branch_name]
 ![git branch workflow](https://gmlwjd9405.github.io/images/types-of-git-branch/feature-branch.svg)
 
 commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하고 관리해봅시다!:)<br>
-[https://gmlwjd9405.github.io/2018/05/11/types-of-git-branch.html](실제 프로젝트에서 사용되는 브랜치의 종류와 사용법)
+
+[실제 프로젝트에서 사용되는 브랜치의 종류와 사용법](https://gmlwjd9405.github.io/2018/05/11/types-of-git-branch.html)
 
 <br>
 
