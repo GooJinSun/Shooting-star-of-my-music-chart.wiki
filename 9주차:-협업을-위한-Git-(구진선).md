@@ -154,13 +154,15 @@ git은 파일을 **Committed, Modified, Staged** 이렇게 세 가지 상태로 
 
 즉, git이 하는 일은 아래와 같이 요약할 수 있습니다
 
-1. Working Directory에서 파일을 수정한다. (Modified)
+1. **Working Directory에서 파일을 수정한다** (Modified)
+2. **Staging Area에 파일을 Stage해서 커밋할 스냅샷을 만든다. 모든 파일을 추가할 수도 있고 선택하여 추가할 수도 있다** (Staged - git add)
+3. **Staging Area에 있는 파일들을 커밋해서 Git 디렉토리에 영구적인 스냅샷으로 저장한다** (Committed - git commit)
 
-2. Staging Area에 파일을 Stage해서 커밋할 스냅샷을 만든다. 모든 파일을 추가할 수도 있고 선택하여 추가할 수도 있다. (Staged - git add)
-
-3. Staging Area에 있는 파일들을 커밋해서 Git 디렉토리에 영구적인 스냅샷으로 저장한다. (Committed - git commit)
-
-_git이 파일을 관리하는 형태는 git status 명령어를 통해서 확인할 수 있습니다!_
+_git이 파일을 관리하는 형태는_
+```bash
+git status
+``` 
+_명령어를 통해서 확인할 수 있습니다!_
 
 <br>
 
@@ -211,15 +213,42 @@ git git branch -d jinsun[branch_name]
 
 <br>
 
-### 리모트 브랜치
-지금까지 살펴본 것은 **로컬 저장소에서** 브랜치를 어떻게 생성하고, 이동하고, 관리하는지 였습니다<br>
+### remote branch
+지금까지 살펴본 것은 **로컬 저장소에서** 브랜치를 어떻게 생성하고, 이동하고, 관리하는지였습니다<br>
 
 로컬 저장소와 리모트 저장소가 있는 것처럼, 브랜치도 로컬 브랜치와 리모트 브랜치가 있는데요, <br>
 안타깝게도, 로컬 브랜치는 자동으로 리모트 저장소로 전송되지 않습니다!!!!!<br>
 
-로컬의 브랜치를 서버로 전송하려면 쓰기 권한이 있는 리모트 저장소에 Push 해야하고, 명시적으로 브랜치를 Push 해야 정보가 전송됩니다<br>
-따라서 리모트 저장소에 전송하지 않고 로컬 브랜치에만 두는 비공개 브랜치를 만들 수 있으며, 또 다른 사람과 협업하기 위해 토픽 브랜치만 전송할 수도 있습니다
+**명시적으로 로컬 브랜치와 리모트 브랜치를 연결해 주어야 합니다!!**<br>
 
+<details>
+  <summary>이러한 이유로 다음과 같은 것들이 가능합니다</summary>
+  <ul>
+    <li>리모트 저장소에 전송하지 않고 로컬 브랜치에만 두는 <strong>비공개 브랜치</strong></li>
+    <li>다른 사람과 협업하기 위해 로컬 저장소에 전송한 <strong>협업용 브랜치</strong></li>
+    <li>로컬 브랜치와 연결된 리모트 브랜치의 이름을 <strong>다르게</strong> 설정할 수도…!</li>
+  <ul>
+</details>
+
+로컬 브랜치와 리모트 브랜치 사이에 연결 고리가 있을 때, 이들을 부른는 또 다른 용어가 있는데요<br>
+리모트 브랜치와 직접적인 연결 고리가 있는 로컬 브랜치를 **트래킹 브랜치라고 부르며**,<br>
+트래킹하는 대상 브랜치, 즉 로컬 브랜치가 트래킹하는 리모트 브랜치를 **Upstream 브랜치** 라고 부르기도 합니다
+
+로컬 저장소에 만든 로컬 브랜치 'jinsun'을 같은 이름으로 리모트 저장소에도 만들기 위해서는,
+
+```bash
+git push origin jinsun
+```
+
+을 하면 됩니다!<br>
+이 때 origin은 원격 저장소를 의미합니다<br>
+
+<details>
+  <summary>*는 원격 저장소의 이름을 origin이라고 설정한 적이 없습니다! origin은 무엇을 의미하나요?</summary>
+  git 서버의 저장소를 하나 clone 하면 git은 자동으로 origin이라는 이름을 붙입니다.<br>
+  git init 명령이 자동으로 “master” 라는 이름을 가진 브랜치를 만드는 것과 마찬가지로 “origin” 도 <strong>git clone 명령이 자동으로 만들어주는 리모트 이름</strong> 입니다<br> 
+  git clone -o booyah라고 옵션을 주고 명령을 실행하면 booyah/master라고 사용자가 설정한 대로 리모트 이름을 생성할 수 있습니다
+</details>
 
 
 <br>
