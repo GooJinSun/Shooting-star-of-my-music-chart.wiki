@@ -123,25 +123,37 @@ git은 파일을 **스냅샷의 연속**으로 취급합니다<br>
 
 버전이 만들어질 때마다, 개발자들이 ‘커밋’을 사용해 의미있는 단위로 나눌 때마다 git은 커밋 당시의 모든 파일들을 스냅샷으로 찰칵찰칵 찍어냅니다<br>
 이 때 변경 사항이 없는 파일들은 성능을 위해 해당 파일을 **가리키는** 정보만 남기고 **변경 사항이 있는 파일들만** 스냅샷으로 저장하게 되는 것입니다<br>
+
 이로 인해 최신 버전을 확인할 때, 처음 커밋부터 해당 커밋까지의 차이-델타 데이터를 모두 정리해야하는 차이를 저장하는 위의 델타기반시스템의 방식과 달리,<br>
 git은 변경 사항이 생긴 전체 스냅샷을 가지고 있기 때문에 엄청나게 빠른 속도를 자랑합니다<br>
 
 다음으로는 git이 어떻게 우리가 프로젝트의 버전 관리를 하도록 돕는지, 수정된 파일들을 어떻게 나누어 관리하는지를 알아볼 것입니다 <br>
-오늘 세미나에서 가장 중요한 내용이니, 꼭 집중해서 들어주세요!!
+오늘 세미나에서 가장 중요한 내용이니, 꼭 집중해서 들어주세요!!<br>
 
 
 ## git의 세 가지 상태
 
-git은 파일을 Committed, Modified, Staged 이렇게 세 가지 상태로 관리합니다
+git은 파일을 **Committed, Modified, Staged** 이렇게 세 가지 상태로 관리합니다
 
 - **Modified**: 수정한 파일을 아직 로컬 데이터베이스에 커밋하지 않은 상태
 - **Staged**: 현재 수정한 파일을 곧 커밋할 것이라고 표시한 상태
 - **Committed**: 데이터가 로컬 데이터베이스에 안전하게 저장된 상태
 
-<details>
-  <summary>git이 관리하는 파일의 세 가지 상태는 git 프로젝트의 세 단계와 연결되어 있습니다</summary>
-  <img src="https://cdn-images-1.medium.com/max/1200/1*diRLm1S5hkVoh5qeArND0Q.png" alt="Git Staging Area">
-</details>
+또한, git이 관리하는 파일의 세 가지 상태는 **git 프로젝트의 세 단계**와 연결되어 있습니다<br>
+![git staging area](https://cdn-images-1.medium.com/max/1600/1*diRLm1S5hkVoh5qeArND0Q.png)
+
+- **Working Directory**: 프로젝트의 특정 버전
+- **Staging Area**: 곧 커밋할 파일에 대한 정보를 저장. "index"라 부르기도 함
+- **Git Repository**: 프로젝트의 메타데이터와 객체 데이터베이스를 저장하는 곳. git init을 하거나 저장소를 Clone 할 때 git 디렉토리가 만들어짐
+
+즉, git이 하는 일은 아래와 같이 요약할 수 있습니다
+
+1. Working Directory에서 파일을 수정한다. (Modified)
+
+2. Staging Area에 파일을 Stage해서 커밋할 스냅샷을 만든다. 모든 파일을 추가할 수도 있고 선택하여 추가할 수도 있다. (Staged - git add)
+
+3. Staging Area에 있는 파일들을 커밋해서 Git 디렉토리에 영구적인 스냅샷으로 저장한다. (Committed - git commit)
+
 
 ## git branch
 
