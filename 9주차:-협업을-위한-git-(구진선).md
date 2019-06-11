@@ -261,8 +261,8 @@ git git branch -d jinsun[branch_name]
 _실습을 해볼 예정이니, 지금은 너무 걱정하지 말고 가볍게 들어주세요!_<br>
 
 로컬 브랜치와 리모트 브랜치 사이에 연결 고리가 있을 때, 이들을 부른는 또 다른 용어가 있는데요<br>
-리모트 브랜치와 직접적인 연결 고리가 있는 로컬 브랜치를 **트래킹 브랜치(tracking branch)고 부르며**,<br>
-트래킹하는 대상 브랜치, 즉 로컬 브랜치가 트래킹하는 리모트 브랜치를 *업스트림 브랜치(upstream branch)** 라고 부르기도 합니다
+리모트 브랜치와 직접적인 연결 고리가 있는 로컬 브랜치를 **트래킹 브랜치(tracking branch)** 라고 부르며,<br>
+트래킹하는 대상 브랜치, 즉 로컬 브랜치가 트래킹하는 리모트 브랜치를 **업스트림 브랜치(upstream branch)** 라고 부르기도 합니다
 
 로컬 저장소에 만든 로컬 브랜치 'jinsun'을 같은 이름으로 리모트 저장소에도 만들기 위해서는,
 
@@ -376,18 +376,6 @@ collaborator인 여러분의 로컬 저장소에는 jinsun branch가 존재하�
 _`git branch` 명령어를 통해 직접 확인해 보세요!_
 말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!<br>
 
-<details>
-  <summary>서버에 올린 다른 브랜치들을 로컬에서 확인하기</summary>
-`git pull` `git fetch`
-git pull과 git fetch의 차이점
-
-<ul>
-  <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
-  <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
-</ul>
-
-</details>
-
 5. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
 
 ```bash
@@ -426,7 +414,7 @@ To push the current branch and set the remote as upstream, use
     git push --set-upstream origin jinsun
 ```
 
-push를 하려고 하자 이러한 메시자가 뜹니다<br>
+push를 하려고 하자 이러한 메시지가 뜹니다<br>
 
 현재의 브랜치가 upstream branch가 없으니, 현재 브랜치를 push하려면 upstream branch를 설정하라고 하네요<br>
 
@@ -460,10 +448,39 @@ push를 하는데 성공했습니다!
 
 <details>
   <summary>로컬의 브랜치를 리모트 저장소에도 만들고 연결하기</summary>
-  `git push origin feature-01`  리모트 브랜치 만들기
-  `git branch —set-upstream-to origin/feature-01`  branch 연결하기
+  <br>
+리모트 브랜치 만들기
+```bash
+git push origin feature-01
+```
+branch 연결하기
+```bash
+git branch —set-upstream-to origin/feature-01
+```
 </details>
 
+<details>
+  <summary>서버에 올려진 다른 브랜치들을 로컬에서 확인하기</summary>
+  <br>
+원격 저장소의 브랜치 목록 확인
+```bash
+git branch -r
+```
+
+모든 브랜치의 리스트를 확인
+```bash
+git branch -a
+```
+
+`git pull` `git fetch`
+git pull과 git fetch의 차이점
+
+<ul>
+  <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
+  <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
+</ul>
+
+</details>
 
 <details>
   <summary>로컬의 모든 branch의 upstream branch 체크하기</summary>
