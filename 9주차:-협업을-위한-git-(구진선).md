@@ -504,4 +504,7 @@ git branch -vv
 
 
 
-
+# 참고자료
+[Git - Book](https://git-scm.com/book/ko/v2)
+[git 간편 안내서](https://rogerdudler.github.io/git-guide/index.ko.html)
+[A Visual Git Reference](http://marklodato.github.io/visual-git-guide/index-ko.html)
