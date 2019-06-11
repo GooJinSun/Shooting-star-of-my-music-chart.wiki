@@ -342,10 +342,11 @@ public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, �
 
 여러분 모두가 초대장에 승낙하는 동안, 저는 프로젝트 초기 설정을 해보도록 할게요<br>
 
-1. Django 프로젝트 시작하기  `django-admin startproject snulion7th .`
-2. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
-3. ‘Git ignore’
-4. 변경 사항을 Github에 push하겠습니다
+1. 생성한 레포를 데스크탑에 clone합니다(clone방법은 다음 [Gihub 레포를 데스크탑에 clone하기 참고](##user-content-4.-Github-레포를-데스크탑에-clone하기)
+2. Django 프로젝트 시작하기  `django-admin startproject snulion7th .`
+3. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
+4. ‘Git ignore’ 파일을 작성합니다
+5. 변경 사항을 Github에 push하겠습니다
 
 <br>
 
