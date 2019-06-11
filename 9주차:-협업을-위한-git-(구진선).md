@@ -463,11 +463,13 @@ git branch —set-upstream-to origin/feature-01
   <summary>서버에 올려진 다른 브랜치들을 로컬에서 확인하기</summary>
   <br>
 원격 저장소의 브랜치 목록 확인
+
 ```bash
 git branch -r
 ```
 
 모든 브랜치의 리스트를 확인
+
 ```bash
 git branch -a
 ```
