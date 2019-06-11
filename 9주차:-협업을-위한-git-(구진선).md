@@ -76,7 +76,7 @@ git push
   <summary>저장소를 fork한다는 것은 무엇을 의미하나요?</summary>
   <br>
   다른 사람의 프로젝트에 변경 사항을 제안하거나, 다른 사람의 프로젝트를 출발점으로 자신의 아이디어를 발전시키는 데에도 사용됩니다<br>
-  <a href="https://help.github.com/en/articles/fork-a-repo">fork a repo</a>
+  <a href="https://help.github.com/en/articles/fork-a-repo">[참고] fork a repo</a>
 </details>
 
 그리고 우리는 포크된 저장소([github-username/snulion7th)를 `git clone ~~~` 명령어를 통해 각자의 컴퓨터(local)에 이 저장소를 저장했고,<br>
@@ -216,7 +216,7 @@ git branch
 
 라는 명령어를 통해 확인할 수 있습니다<br>
 
-위의 명령어는 현재 프로젝트에 **어떤 브랜치들이 있는지(브랜치의 목록)** 와, **현재 어떤 브랜치에 있는지**를 확인하는 명령어입니다!<br>
+위의 명령어는 현재 프로젝트의 로컬 저장소에 **어떤 브랜치들이 있는지(브랜치의 목록)** 와, **현재 어떤 브랜치에 있는지**를 확인하는 명령어입니다!<br>
 
 **새로운 브랜치** 를 만들기 위해서는, 
 
@@ -279,6 +279,9 @@ git push origin jinsun
   <summary>저는 원격 저장소의 이름을 origin이라고 설정한 적이 없습니다! origin은 무엇을 의미하나요?</summary>
   git 서버의 저장소를 하나 clone 하면 git은 자동으로 origin이라는 이름을 붙입니다.<br>
   git init 명령이 자동으로 “master” 라는 이름을 가진 브랜치를 만드는 것과 마찬가지로 “origin” 도 <strong>git clone 명령이 자동으로 만들어주는 리모트 이름</strong> 입니다<br> 
+
+  <br>
+
   origin 대신 booyah라는 이름을 붙여주고 싶을 때, <br>
   git clone -o booyah라고 옵션을 주고 명령을 실행하면 booyah/master라고 사용자가 설정한대로 리모트 이름을 생성할 수 있습니다
 </details>
@@ -376,8 +379,14 @@ _`git branch` 명령어를 통해 직접 확인해 보세요!_
 
 <details>
   <summary>서버에 올린 다른 브랜치들을 로컬에서 확인하기</summary>
-  `git pull`
-  `git fetch`
+`git pull` `git fetch`
+git pull과 git fetch의 차이점
+
+<ul>
+  <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
+  <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
+</ul>
+
 </details>
 
 5. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
