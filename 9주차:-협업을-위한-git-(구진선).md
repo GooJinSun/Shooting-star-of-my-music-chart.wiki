@@ -450,10 +450,13 @@ push를 하는데 성공했습니다!
   <summary>로컬의 브랜치를 리모트 저장소에도 만들고 연결하기</summary>
   <br>
 리모트 브랜치 만들기
+
 ```bash
 git push origin feature-01
 ```
+
 branch 연결하기
+
 ```bash
 git branch —set-upstream-to origin/feature-01
 ```
