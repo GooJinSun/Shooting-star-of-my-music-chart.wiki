@@ -42,7 +42,6 @@ git push
 ```
 
 <details>
-  <br>
   <summary>어차피 commit할 건데, 왜 add가 필요한가요?</summary><br>
   git을 사용한다는 것은 프로젝트를 의미있는 버전으로 나누어서 관리하겠다는 것입니다<br>
   따라서 혹시나 생길 상황을 위해, commit할 내용을 자유롭게 조정할 수 있어야겠죠?<br>
