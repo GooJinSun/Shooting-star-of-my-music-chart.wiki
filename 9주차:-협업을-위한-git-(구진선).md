@@ -303,62 +303,87 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 
 <br>
 
+
 # git, github 실습: 실제 협업 과정을 살펴보자!
 
-실제 개발 협업 과정을 _간략하게_ 실습해 보도록 하겠습니다
-저를 포함한 여러분 모두가 **하나의 팀으로 개발한다는 가정** 하에 진행해보도록 할게요!
+실제 개발 협업 과정을 _간략하게_ 실습해 보도록 하겠습니다<br>
+저를 포함한 여러분 모두가 **하나의 팀으로 개발한다는 가정** 하에 진행해보도록 할게요!<br>
 
-1. Gihub에 레포(저장소) 만들기
+<br> 
+
+## 1. Gihub에 레포(저장소) 만들기
+
 먼저 제가 처음 레포를 만들기로 한 팀원이라고 가정하고, 개발 프로젝트를 함께 진행할 저장소를 Github에 만들어보겠습니다
-	1. Github main 화면의 왼쪽 상단에 보이는 녹색의 ‘New’ 버튼을 눌러주세요
-	2. 레포 이름(Repository Name)과 설명(Description), public/private, Readme file 초기 설정등을 포함한 선택 정보들을 입력하고, Create Repository 버튼을 눌러주세요
-		**public / private?** : pro 계정 만들기
-		**Readme를 만들어야 하는 이유**
-	3. 함께 협업할 Github 레포가 완성되었습니다!
 
-2. 팀원을 Collaborator로 추가하기(조에 한 명씩만?)
-구글 드라이브를 사용해보셨다면, 처음 공유 파일이나 폴더를 만들고 작성 권한을 주기 위해 공유할 사람들을 추가해 보셨을텐데요, Github도 마찬가지입니다
-public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, 
-코드를 함께 작성하고 수정하기 위해서는 레포를 만든 사람 이외의 사람들에게 ‘작성 권한’이 필요합니다
-여러분들을 레포에 초대해보도록 하겠습니다
-	1. 새로 만든 레포 페이지의 맨 오른쪽 탭 settings를 누릅니다
-	2. 좌측 탭의 collaborator를 누릅니다
-	3. 유저 네임이나 이름, 이메일로 검색해서 추가합니다
-	4. collaborator로 추가된 사람에게는 이메일이 도착합니다! 초대장을 받아 승낙해주세요!!
+1. Github main 화면의 왼쪽 상단에 보이는 녹색의 ‘New’ 버튼을 눌러주세요
+2. 레포 이름(Repository Name)과 설명(Description), public/private, Readme file 초기 설정등을 포함한 선택 정보들을 입력하고, Create Repository 버튼을 눌러주세요
+3. 함께 협업할 Github 레포가 완성되었습니다!
 
-3. Django 프로젝트 시작하기
-여러분 모두가 초대장에 승낙하는 동안, 저는 프로젝트 초기 설정을 해보도록 할게요
-	1. Django 프로젝트 시작하기  `$ django-admin startproject snulion7th .`
-	2. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
-	3. ‘Git ignore’
-	4. 변경 사항을 Github에 push하겠습니다
+<br>
 
-4. Github 레포를 데스크탑에 clone하기
-	1. 해당 레포 페이지에 들어가서 페이지 상단의 녹색 clone or download 버튼을 눌러주세요
-	2. 저장소 링크를 복사해주세요
-	3. 터미널에서 Django 가상 환경을 켜주세요
-	4. 로컬에 레포를 만들어주세요  `$ git clone <repository URL>`
-	5. 이제 협업 준비가 끝났습니다!!(와아-!)
+## 팀원을 Collaborator로 추가하기
 
-5. 각자 branch를 새로 만들고,  branch에서 작업하기
-팀 회의에서 각자 구현할 기능들이 정해졌습니다 
-편의상 여기서는 각자 자신의 이름을 가진 앱만 하나씩 만들어 보도록 하겠습니다
-앞의 Git 세미나에서 설명한 것처럼 master 브랜치의 로그를 깔끔하게 관리하고, 안정된 버전만을 master branch에 두기 위해
-각자의 이름을 가진 branch를 직접 만들어서 그 브랜치에서 앱을 만들거에요!
+구글 드라이브를 사용해보셨다면, 처음 공유 파일이나 폴더를 만들고 작성 권한을 주기 위해 공유할 사람들을 추가해 보셨을텐데요, Github도 마찬가지입니다<br>
+
+public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, 코드를 함께 작성하고 수정하기 위해서는 레포를 만든 사람 이외의 사람들에게 ‘작성 권한’이 필요합니다<br>
+
+여러분들을 레포에 초대해보도록 하겠습니다<br>
+
+1. 새로 만든 레포 페이지의 맨 오른쪽 탭 settings를 누릅니다
+2. 좌측 탭의 collaborator를 누릅니다
+3. 유저 네임이나 이름, 이메일로 검색해서 추가합니다
+4. collaborator로 추가된 사람에게는 이메일이 도착합니다! 초대장을 받아 승낙해주세요!!
+
+<br>
+
+## 3. Django 프로젝트 시작하기
+
+여러분 모두가 초대장에 승낙하는 동안, 저는 프로젝트 초기 설정을 해보도록 할게요<br>
+
+1. Django 프로젝트 시작하기  `$ django-admin startproject snulion7th .`
+2. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
+3. ‘Git ignore’
+4. 변경 사항을 Github에 push하겠습니다
+
+<br>
+
+## 4. Github 레포를 데스크탑에 clone하기
+
+1. 해당 레포 페이지에 들어가서 페이지 상단의 녹색 clone or download 버튼을 눌러주세요
+2. 저장소 링크를 복사해주세요
+3. 터미널에서 Django 가상 환경을 켜주세요
+4. 로컬에 레포를 만들어주세요  `$ git clone <repository URL>`
+5. 이제 협업 준비가 끝났습니다!!(와아-!)
+
+<br>
+
+## 5. 각자 branch를 새로 만들고,  branch에서 작업하기
+
+팀 회의에서 각자 구현할 기능들이 정해졌습니다 <br>
+편의상 여기서는 각자 자신의 이름을 가진 앱만 하나씩 만들어 보도록 하겠습니다<br>
+앞의 세미나에서 설명한 것처럼 master 브랜치의 로그를 깔끔하게 관리하고, 안정된 버전만을 master branch에 두기 위해
+각자의 이름을 가진 branch를 직접 만들어서 그 브랜치에서 앱을 만들거에요!<br>
+
 	1. 먼저, 현재 브랜치를 확인합니다 `$ git branch`
 	2. 자신의 이름을 가진 브랜치를 만듭니다 `$ git branch jinsun`
 	3. branch가 만들어졌는지 확인해봅니다 `$ git branch`
-	4. 이제 만들어진 각자의 branch로 checkout 해봅시다 `$ git checkout jinsun` branch가 옮겨졌는지 확인도 해봐요!
-	이 때 유의할 점은 여기서 만들어진 branch는 자기 자신의 로컬에만 만들어졌다는 것을 유의해야합니다!
-	예를 들면, 저의 컴퓨터 안에서는 jinsun이라는 이름을 가진 브랜치와 git이 처음에 만드는 master branch만 존재하고,
-	collaborator인 여러분의 branch가 존재하는지는 알 수 없습니다
-	말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!
-	*branch를 만들고 이동하기* `$ git checkout -b jinsun`
+	4. 이제 만들어진 각자의 branch로 checkout 해봅시다 `$ git checkout jinsun` branch가 옮겨졌는지 확인도 해봐요!<br>
+
+	> 이 때 유의할 점은 여기서 만들어진 branch는 자기 자신의 로컬에만 만들어졌다는 것을 유의해야합니다!<br>
+	예를 들면, 저의 컴퓨터 안에서는 jinsun이라는 이름을 가진 브랜치와 git이 처음에 만드는 master branch만 존재하고,<br>
+	collaborator인 여러분의 로컬 저장소에는 jinsun branch가 존재하는지는 알 수 없습니다<br>
+        _`git branch` 명령어를 통해 직접 확인해 보세요!_
+	말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!<br>
+
+	branch를 만들고 이동하기* `$ git checkout -b jinsun`
+
 	6. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
-```
+
+```bash
 $ (django) > django-admin startapp jinsunPage
 ```
-```
+
+```python
 # settings.py
 ...
 INSTALLED_APPS = [
@@ -372,44 +397,34 @@ INSTALLED_APPS = [
 ]
 ...
 ```
+
+<br>
 	
-6. 변경 사항을 Github 원격 저장소에 반영하기
-와 앱 하나씩을 뚝딱 만들어냈네요!
-이제 각자의 변경 사항들을 Github의 원격 저장소에 push 해보도록 하겠습니다
-```
+## 6. 변경 사항을 Github 원격 저장소에 반영하기
+
+와 앱 하나씩을 뚝딱 만들어냈네요!<br>
+이제 각자의 변경 사항들을 Github의 원격 저장소에 push 해보도록 하겠습니다<br>
+
+```bash 
 $ git add .
-$ git commit -m "new app"
+$ git commit -m "new jinsun app"
 $ git push
 fatal: The current branch jinsun has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
     git push --set-upstream origin jinsun
 ```
-push를 하려고 하자 이러한 메시자가 뜹니다
-현재의 브랜치가 upstream branch가 없으니, 현재 브랜치를 push하려면 upstream branch를 설정하라고 하네요
 
-	*upstream branch가 무엇인가요?!* —> 앞 세미나에서 간단히 언급할 예정
+push를 하려고 하자 이러한 메시자가 뜹니다<br>
 
-이는 앞에서 설명한 것처럼 새로 만든 branch가 로컬에만 존재하기 때문입니다
-로컬의 branch에서 작업한 내용을 push하기 위해서는 remote 저장소에 새로운 branch를 트래킹할 upstream branch를 만들어야 하는데요
-여기 이 명령어`git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고
-로컬의 branch와 이 remote branch를 연결시킵니다
-그리고 변경 사항까지 origin이라는 원격 저장소의 jinsun branch에 push합니다
+현재의 브랜치가 upstream branch가 없으니, 현재 브랜치를 push하려면 upstream branch를 설정하라고 하네요<br>
 
-`git push origin feature-01`  리모트 브랜치 만들기
-`git branch —set-upstream-to origin/feature-01`  branch 연결하기
+이는 앞에서 설명한 것처럼 새로 만든 branch가 로컬에만 존재하기 때문입니다<br>
+로컬의 branch에서 작업한 내용을 push하기 위해서는 remote 저장소에 새로운 branch를 트래킹할 upstream branch를 만들어야 하는데요<br>
+여기 이 명령어`git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고 로컬의 branch와 이 remote branch를 연결시킵니다<br>
+그리고 변경 사항까지 origin이라는 원격 저장소의 jinsun branch에 push합니다<br>
 
-
-*저는 원격 저장소의 이름을 origin이라고 설정한 적이 없는데요? origin은 무엇을 의미하나요?*
-Git 서버의 저장소를 하나 Clone 하면 Git은 자동으로 origin이라는 이름을 붙입니다. 브랜치 이름으로 많이 사용하는 “master” 라는 이름이 괜히 특별한 의미를 가지는 게 아닌 것처럼 “origin” 도 특별한 의미가 있는 것은 아닙니다. git init 명령이 자동으로 “master” 라는 이름을 가진 브랜치를 만드는 것과 마찬가지로 “origin” 도 git clone 명령이 자동으로 만들어주는 리모트 이름입니다. git clone -o booyah라고 옵션을 주고 명령을 실행하면 booyah/master라고 사용자가 설정한 대로 리모트 이름을 생성할 수 있습니다
-
-*로컬의 모든 branch의 upstream branch 체크하기*
-`git branch -vv`를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
-
-*원격  저장소에 브랜치 만들기*
-`git push origin mybranch`
-
-```
+```bash
 $ git push --set-upstream origin jinsun
 Enumerating objects: 7, done.
 Counting objects: 100% (7/7), done.
@@ -426,7 +441,21 @@ To https://github.com/GooJinSun/snulion7th.git
  * [new branch]      jinsun -> jinsun
 Branch 'jinsun' set up to track remote branch 'jinsun' from 'origin'.
 ```
+
 push를 하는데 성공했습니다!
+
+<details>
+  <summary>로컬의 브랜치를 리모트 저장소에도 만들고 연결하기</summary>
+  `git push origin feature-01`  리모트 브랜치 만들기
+  `git branch —set-upstream-to origin/feature-01`  branch 연결하기
+</details>
+
+
+<details>
+  <summary>로컬의 모든 branch의 upstream branch 체크하기</summary>
+  `git branch -vv`를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
+</details>
+
 
 7. Pull Request 날리기
 
