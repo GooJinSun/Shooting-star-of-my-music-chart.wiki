@@ -315,8 +315,8 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 
 먼저 제가 처음 레포를 만들기로 한 팀원이라고 가정하고, 개발 프로젝트를 함께 진행할 저장소를 Github에 만들어보겠습니다
 
-1. Github main 화면의 왼쪽 상단에 보이는 녹색의 ‘New’ 버튼을 눌러주세요
-2. 레포 이름(Repository Name)과 설명(Description), public/private, Readme file 초기 설정등을 포함한 선택 정보들을 입력하고, Create Repository 버튼을 눌러주세요
+1. Github main 화면의 왼쪽 상단에 보이는 녹색의 **New** 버튼을 눌러주세요
+2. 레포 이름(Repository Name)과 설명(Description), public/private, Readme file 초기 설정등을 포함한 선택 정보들을 입력하고, **Create Repository** 버튼을 눌러주세요
 3. 함께 협업할 Github 레포가 완성되었습니다!
 
 <br>
@@ -325,12 +325,12 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 
 구글 드라이브를 사용해보셨다면, 처음 공유 파일이나 폴더를 만들고 작성 권한을 주기 위해 공유할 사람들을 추가해 보셨을텐데요, Github도 마찬가지입니다<br>
 
-public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, 코드를 함께 작성하고 수정하기 위해서는 레포를 만든 사람 이외의 사람들에게 ‘작성 권한’이 필요합니다<br>
+public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, 코드를 함께 작성하고 수정하기 위해서는 레포를 만든 사람 이외의 사람들에게 **작성 권한** 이 필요합니다<br>
 
 여러분들을 레포에 초대해보도록 하겠습니다<br>
 
-1. 새로 만든 레포 페이지의 맨 오른쪽 탭 settings를 누릅니다
-2. 좌측 탭의 collaborator를 누릅니다
+1. 새로 만든 레포 페이지의 맨 오른쪽 탭 **settings** 를 누릅니다
+2. 좌측 탭의 **collaborator** 를 누릅니다
 3. 유저 네임이나 이름, 이메일로 검색해서 추가합니다
 4. collaborator로 추가된 사람에게는 이메일이 도착합니다! 초대장을 받아 승낙해주세요!!
 
@@ -340,7 +340,7 @@ public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, �
 
 여러분 모두가 초대장에 승낙하는 동안, 저는 프로젝트 초기 설정을 해보도록 할게요<br>
 
-1. Django 프로젝트 시작하기  `$ django-admin startproject snulion7th .`
+1. Django 프로젝트 시작하기  `django-admin startproject snulion7th .`
 2. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
 3. ‘Git ignore’
 4. 변경 사항을 Github에 push하겠습니다
@@ -349,10 +349,9 @@ public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, �
 
 ## 4. Github 레포를 데스크탑에 clone하기
 
-1. 해당 레포 페이지에 들어가서 페이지 상단의 녹색 clone or download 버튼을 눌러주세요
+1. 해당 레포 페이지에 들어가서 페이지 상단의 녹색 **clone or download** 버튼을 눌러주세요
 2. 저장소 링크를 복사해주세요
-3. 터미널에서 Django 가상 환경을 켜주세요
-4. 로컬에 레포를 만들어주세요  `$ git clone <repository URL>`
+3. 로컬에 저장소를 clone 해주세요 `git clone <repository URL>`
 5. 이제 협업 준비가 끝났습니다!!(와아-!)
 
 <br>
@@ -375,9 +374,13 @@ collaborator인 여러분의 로컬 저장소에는 jinsun branch가 존재하�
 _`git branch` 명령어를 통해 직접 확인해 보세요!_
 말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!<br>
 
-branch를 만들고 이동하기* `$ git checkout -b jinsun`
+<details>
+  <summary>서버에 올린 다른 브랜치들을 로컬에서 확인하기</summary>
+  `git pull`
+  `git fetch`
+</details>
 
-6. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
+5. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
 
 ```bash
 $ (django) > django-admin startapp jinsunPage
@@ -424,6 +427,7 @@ push를 하려고 하자 이러한 메시자가 뜹니다<br>
 
 
 여기 이 명령어`git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고 로컬의 branch와 이 remote branch를 연결시킵니다<br>
+
 그리고 변경 사항까지 origin이라는 원격 저장소의 jinsun branch에 push합니다<br>
 
 ```bash
