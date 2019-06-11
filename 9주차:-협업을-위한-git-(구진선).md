@@ -47,6 +47,7 @@ git push
 ```
 
 <details>
+  <br>
   <summary>어차피 commit할 건데, 왜 add가 필요한가요?</summary><br>
   git을 사용한다는 것은 프로젝트를 의미있는 버전으로 나누어서 관리하겠다는 것입니다<br>
   따라서 혹시나 생길 상황을 위해, commit할 내용을 자유롭게 조정할 수 있어야겠죠?<br>
@@ -78,6 +79,7 @@ git push
 
 <details>
   <summary>저장소를 fork한다는 것은 무엇을 의미하나요?</summary>
+  <br>
   다른 사람의 프로젝트에 변경 사항을 제안하거나, 다른 사람의 프로젝트를 출발점으로 자신의 아이디어를 발전시키는 데에도 사용됩니다<br>
   <a href="https://help.github.com/en/articles/fork-a-repo">fork a repo</a>
 </details>
@@ -113,11 +115,14 @@ git이 어떻게 작동하는지 흔히 오해하는 부분 중에 하나가, gi
 바로 이렇게 말이죠<br>
 
 프로젝트는 진행 상황에 따라 각각의 파일에 변경 사항이 있을 때도, 그렇지 않을 때도 있습니다<br>
-만약 **차이 ‘만’**을 저장한다면, 이렇게 각 버전마다 ‘차이’를 확인하고 차이가 있다면 그 차이만을 저장하는 방식이겠죠?<br>
+만약 **차이만** 을 저장한다면, 이렇게 각 버전마다 ‘차이’를 확인하고 차이가 있다면 그 차이만을 저장하는 방식이겠죠?<br>
 물론 git이 아닌 다른 버전관리시스템(VCS-Version Control System)들 중 이렇게 차이만을 저장하는 시스템도 있지만, git은 그렇지 않습니다<br>
+
+<br>
+
 _이러한 방식의 버전관리시스템을 '델타기반시스템'이라고 합니다_
 
-그럼 git은 어떻게 작동하는 것일까요?
+그럼 git은 어떻게 버전 관리를 하는 것일까요?
 
 <br>
 
@@ -128,11 +133,27 @@ _이러한 방식의 버전관리시스템을 '델타기반시스템'이라고 �
 git은 파일을 **스냅샷의 연속**으로 취급합니다<br>
 이 때 ‘스냅샷’이란 말그대로 **사진을 찰칵 찍어내는 것**을 의미합니다<br>
 
-**버전**이 만들어질 때마다, 개발자들이 **‘커밋’**을 사용해 의미있는 단위로 나눌 때마다 git은 커밋 당시의 모든 파일들을 스냅샷으로 찰칵찰칵 찍어냅니다<br>
+**버전**이 만들어질 때마다, 개발자들이 **커밋** 을 사용해 의미있는 단위로 나눌 때마다 git은 커밋 당시의 모든 파일들을 스냅샷으로 찰칵찰칵 찍어냅니다<br>
 이 때 변경 사항이 없는 파일들은 성능을 위해 해당 파일을 **가리키는** 정보만 남기고 **변경 사항이 있는 파일들만** 스냅샷으로 저장하게 되는 것입니다<br>
 
 이로 인해 최신 버전을 확인할 때, 처음 커밋부터 해당 커밋까지의 차이-델타 데이터를 모두 정리해야하는 차이를 저장하는 위의 델타기반시스템의 방식과 달리,<br>
 git은 변경 사항이 생긴 전체 스냅샷을 가지고 있기 때문에 엄청나게 빠른 속도를 자랑합니다<br>
+
+<details>
+  <br>
+  <summary>그렇다고 git이 commit간의 차이를 비교할 수 없는 것은 아닙니다!</summary>
+
+```bash
+git blame 파일명
+```
+으로 해당 파일의 수정 이력을 볼 수 있으며,
+
+```bash
+git diff
+```
+와 <a href='https://git-scm.com/docs/git-diff'>`git diff`의 다양한 옵션들</a>로 차이를 확인해 볼 수 있습니다!
+
+</details>
 
 다음으로는 git이 어떻게 우리가 프로젝트의 버전 관리를 하도록 돕는지, 파일들을 어떻게 나누어 관리하는지를 알아볼 것입니다 <br>
 **오늘 세미나에서 가장 중요한 내용이니, 꼭 집중해서 들어주세요!!**<br>
@@ -152,8 +173,8 @@ git은 파일을 **Modified, Staged, Committed** 이렇게 세 가지 상태로 
 또한, git이 관리하는 파일의 세 가지 상태는 **git 프로젝트의 세 단계**와 연결되어 있습니다<br>
 ![git staging area](https://cdn-images-1.medium.com/max/1600/1*diRLm1S5hkVoh5qeArND0Q.png)
 
-- **Working Directory**: 프로젝트의 특정 버전, `git add`를 하기 전 modified 상태를 가지고 있는 디렉토리
-- **Staging Area**: 곧 커밋할 파일에 대한 정보를 저장, `git add`한 파일들 ("index"라 부르기도 함)
+- **Working Directory**: 프로젝트의 특정 버전, `git add`를 하기 전 modified 파일을 가지고 있는 디렉토리
+- **Staging Area**: 곧 커밋할 파일에 대한 정보를 저장, `git add`한 파일(staged 파일)들 ("index"라 부르기도 함)
 - **Git Repository**: `git commit`한 파일들을 가지고 있고, 프로젝트의 메타데이터와 객체 데이터베이스를 저장하는 곳(git init을 하거나 저장소를 Clone 할 때 git repository가 만들어짐)
 
 <br>
@@ -175,38 +196,40 @@ _명령어를 통해서 확인할 수 있습니다!_
 <br>
 
 ## git branch
+
 ### branch의 필요성
 
 - 멋사 도전 과제를 하기로 한 A, 하지만 세미나 전에 끝낼 수 있을지 모르겠다…
 - 협업을 하고 있는 팀
 
-브랜치(branch)는 코드를 통째로 복사하고 **원래 코드와는 상관없이 독립적으로 개발을 진행할 수 있도록 돕는 기능**입니다<br>
-branch의 의미대로, 메인 프로젝트에서 나뭇 가지를 하나 쳐서, 원래 프로젝트에 영향을 미치지 않고 독립적으로 개발을 하도록 돕는 것이죠!<br>
+브랜치(branch)는 코드를 통째로 복사해서 **원래 코드와는 독립적으로 개발을 진행할 수 있도록 돕는 기능**입니다<br>
+branch의 의미대로 메인 프로젝트에서 나뭇 가지를 하나 쳐서, 원래 프로젝트에 영향을 미치지 않고 독립적으로 개발을 하도록 돕는 것이죠!<br>
 
 <br>
 
 ### branch의 생성, 이동, 관리
 
 그렇다면 브랜치를 어떻게 만들고, 브랜치를 옮겨다닐 수 있을까요?<br>
-git은 우리가 직접 branch를 만들지 않았는데도, 기본적으로 하나의 branch를 만듭니다<br>
+git은 우리가 branch를 만들지 않았는데도, 기본적으로 하나의 branch를 만듭니다<br>
 바로 **master** 브랜치인데요, 지금 프로젝트에서 아무런 브랜치도 만들지 않았다면 master 브랜치 하나만 있다는 것을
 
 ```bash
-git status
+git branch
 ```
 
 라는 명령어를 통해 확인할 수 있습니다<br>
-위의 명령어는 현재 프로젝트에 어떤 브랜치들이 있는지(브랜치의 목록)와, 현재 어떤 브랜치에 있는지를 확인하는 명령어입니다!<br>
 
-**새로운 브랜치** 를 만들기 위해서는,
+위의 명령어는 현재 프로젝트에 **어떤 브랜치들이 있는지(브랜치의 목록)**와, **현재 어떤 브랜치에 있는지**를 확인하는 명령어입니다!<br>
+
+**새로운 브랜치** 를 만들기 위해서는, 
 
 ```bash
-git branch jinsun[branch_name]
+git branch jinsun(branch_name)
 ```
 
 다른 브랜치로 **이동(=checkout)** 하기 위해서는,
 ```bash
-git checkout jinsun[branch_name]
+git checkout jinsun(branch_name)
 ```
 
 위의 두 명령어 **(새로운 브랜치를 만들고, 그 브랜치로 이동하기)** 를 하나의 명령어로 줄여서 사용할 수도 있습니다
@@ -222,12 +245,15 @@ git git branch -d jinsun[branch_name]
 <br>
 
 ### remote branch
+
 지금까지 살펴본 것은 **로컬 저장소에서** 브랜치를 어떻게 생성하고, 이동하고, 관리하는지였습니다<br>
 
 로컬 저장소와 리모트 저장소가 있는 것처럼, 브랜치도 로컬 브랜치와 리모트 브랜치가 있는데요, <br>
 안타깝게도, 로컬 브랜치는 자동으로 리모트 저장소로 전송되지 않습니다!!!!!<br>
 
 **명시적으로 로컬 브랜치와 리모트 브랜치를 연결해 주어야 합니다!!**<br>
+
+_실습을 해볼 예정이니, 지금은 너무 걱정하지 말고 가볍게 들어주세요!_<br>
 
 <details>
   <summary>이러한 이유로 다음과 같은 것들이 가능합니다</summary>
@@ -240,7 +266,7 @@ git git branch -d jinsun[branch_name]
 
 로컬 브랜치와 리모트 브랜치 사이에 연결 고리가 있을 때, 이들을 부른는 또 다른 용어가 있는데요<br>
 리모트 브랜치와 직접적인 연결 고리가 있는 로컬 브랜치를 **트래킹 브랜치라고 부르며**,<br>
-트래킹하는 대상 브랜치, 즉 로컬 브랜치가 트래킹하는 리모트 브랜치를 **Upstream 브랜치** 라고 부르기도 합니다
+트래킹하는 대상 브랜치, 즉 로컬 브랜치가 트래킹하는 리모트 브랜치를 *upstream 브랜치** 라고 부르기도 합니다
 
 로컬 저장소에 만든 로컬 브랜치 'jinsun'을 같은 이름으로 리모트 저장소에도 만들기 위해서는,
 
@@ -249,35 +275,32 @@ git push origin jinsun
 ```
 
 을 하면 됩니다!<br>
+
 이 때 origin은 원격 저장소를 의미합니다<br>
 
 <details>
-  <summary>*는 원격 저장소의 이름을 origin이라고 설정한 적이 없습니다! origin은 무엇을 의미하나요?</summary>
+  <summary>저는 원격 저장소의 이름을 origin이라고 설정한 적이 없습니다! origin은 무엇을 의미하나요?</summary>
   git 서버의 저장소를 하나 clone 하면 git은 자동으로 origin이라는 이름을 붙입니다.<br>
   git init 명령이 자동으로 “master” 라는 이름을 가진 브랜치를 만드는 것과 마찬가지로 “origin” 도 <strong>git clone 명령이 자동으로 만들어주는 리모트 이름</strong> 입니다<br> 
-  git clone -o booyah라고 옵션을 주고 명령을 실행하면 booyah/master라고 사용자가 설정한 대로 리모트 이름을 생성할 수 있습니다
+  origin 대신 booyah라는 이름을 붙여주고 싶을 때, <br>
+  git clone -o booyah라고 옵션을 주고 명령을 실행하면 booyah/master라고 사용자가 설정한대로 리모트 이름을 생성할 수 있습니다
 </details>
 
 
 <br>
 
-### branch Workflow
+### branch workflow
 브랜치는 이처럼 매우 편리한 기능을 쉽게 제공하지만, 나뭇 가지가 지저분하게 관리된다면 전체 나무를 보기는 어렵겠죠?<br>
 따라서 실제 프로젝트에서는 나름의 규칙을 가지고 운영됩니다<br>
 가장 간단한 한 가지 예로, 보통 배포를 위한 안정된 코드만 master branch에 유지합니다<br>
 
-![git branch workflow](https://gmlwjd9405.github.io/images/types-of-git-branch/feature-branch.svg)
+![git branch workflow](https://gmlwjd9405.github.io/images/types-of-git-branch/feature-branch.svg)<br>
 
 commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하고 관리해봅시다!:)<br>
 
 [실제 프로젝트에서 사용되는 브랜치의 종류와 사용법](https://gmlwjd9405.github.io/2018/05/11/types-of-git-branch.html)
 
 <br>
-
-## merge와 pull request
-어느 한 브랜치에서 작업한 내용을 master 브랜치(안정된 버전의 코드)에 적용하기 위해서는 어떻게 해야할까요?<br>
-
-
 
 # git, github 실습
 
