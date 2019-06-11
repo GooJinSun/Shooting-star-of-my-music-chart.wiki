@@ -364,20 +364,20 @@ public으로 공개된 레포의 코드들을 모두 열람할 수 있지만, �
 앞의 세미나에서 설명한 것처럼 master 브랜치의 로그를 깔끔하게 관리하고, 안정된 버전만을 master branch에 두기 위해
 각자의 이름을 가진 branch를 직접 만들어서 그 브랜치에서 앱을 만들거에요!<br>
 
-	1. 먼저, 현재 브랜치를 확인합니다 `$ git branch`
-	2. 자신의 이름을 가진 브랜치를 만듭니다 `$ git branch jinsun`
-	3. branch가 만들어졌는지 확인해봅니다 `$ git branch`
-	4. 이제 만들어진 각자의 branch로 checkout 해봅시다 `$ git checkout jinsun` branch가 옮겨졌는지 확인도 해봐요!<br>
+1. 먼저, 현재 브랜치를 확인합니다 `$ git branch`
+2. 자신의 이름을 가진 브랜치를 만듭니다 `$ git branch jinsun`
+3. branch가 만들어졌는지 확인해봅니다 `$ git branch`
+4. 이제 만들어진 각자의 branch로 checkout 해봅시다 `$ git checkout jinsun` branch가 옮겨졌는지 확인도 해봐요!<br>
 
-	> 이 때 유의할 점은 여기서 만들어진 branch는 자기 자신의 로컬에만 만들어졌다는 것을 유의해야합니다!<br>
-	예를 들면, 저의 컴퓨터 안에서는 jinsun이라는 이름을 가진 브랜치와 git이 처음에 만드는 master branch만 존재하고,<br>
-	collaborator인 여러분의 로컬 저장소에는 jinsun branch가 존재하는지는 알 수 없습니다<br>
-        _`git branch` 명령어를 통해 직접 확인해 보세요!_
-	말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!<br>
+> 이 때 유의할 점은 여기서 만들어진 branch는 자기 자신의 로컬에만 만들어졌다는 것을 유의해야합니다!<br>
+예를 들면, 저의 컴퓨터 안에서는 jinsun이라는 이름을 가진 브랜치와 git이 처음에 만드는 master branch만 존재하고,<br>
+collaborator인 여러분의 로컬 저장소에는 jinsun branch가 존재하는지는 알 수 없습니다<br>
+_`git branch` 명령어를 통해 직접 확인해 보세요!_
+말그대로 여기까지는 ‘로컬’ 브랜치를 만든 것입니다!<br>
 
-	branch를 만들고 이동하기* `$ git checkout -b jinsun`
+branch를 만들고 이동하기* `$ git checkout -b jinsun`
 
-	6. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
+6. 각자의 branch에서 각자의 이름을 가진 장고 앱을 만들어주고, settings.py에 INSTALLED_APPS에 추가해주세요!
 
 ```bash
 $ (django) > django-admin startapp jinsunPage
@@ -421,6 +421,8 @@ push를 하려고 하자 이러한 메시자가 뜹니다<br>
 
 이는 앞에서 설명한 것처럼 새로 만든 branch가 로컬에만 존재하기 때문입니다<br>
 로컬의 branch에서 작업한 내용을 push하기 위해서는 remote 저장소에 새로운 branch를 트래킹할 upstream branch를 만들어야 하는데요<br>
+
+
 여기 이 명령어`git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고 로컬의 branch와 이 remote branch를 연결시킵니다<br>
 그리고 변경 사항까지 origin이라는 원격 저장소의 jinsun branch에 push합니다<br>
 
@@ -457,9 +459,9 @@ push를 하는데 성공했습니다!
 </details>
 
 
-7. Pull Request 날리기
+## 7. Pull Request 날리기
 
-8. master branch에 merge해보기
+## 8. master branch에 merge해보기
 [Git - 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
 
 
