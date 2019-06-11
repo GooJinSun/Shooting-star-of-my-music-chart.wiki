@@ -323,7 +323,7 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 
 <br>
 
-## 팀원을 Collaborator로 추가하기
+## 2. 팀원을 Collaborator로 추가하기
 
 구글 드라이브를 사용해보셨다면, 처음 공유 파일이나 폴더를 만들고 작성 권한을 주기 위해 공유할 사람들을 추가해 보셨을텐데요, Github도 마찬가지입니다<br>
 
@@ -455,7 +455,7 @@ push를 하는데 성공했습니다!
 git push origin feature-01
 ```
 
-branch 연결하기
+리모트 브랜치와 로컬 브랜치 연결하기
 
 ```bash
 git branch —set-upstream-to origin/feature-01
@@ -477,7 +477,6 @@ git branch -r
 git branch -a
 ```
 
-`git pull` `git fetch`
 git pull과 git fetch의 차이점
 
 <ul>
@@ -489,7 +488,11 @@ git pull과 git fetch의 차이점
 
 <details>
   <summary>로컬의 모든 branch의 upstream branch 체크하기</summary>
-  `git branch -vv`를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
+```bash
+git branch -vv
+```
+를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
+
 </details>
 
 
