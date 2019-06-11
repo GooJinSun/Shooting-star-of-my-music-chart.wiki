@@ -494,7 +494,7 @@ git branch -vv
 를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
 
 </details>
-
+[리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
 
 ## 7. Pull Request 날리기
 
