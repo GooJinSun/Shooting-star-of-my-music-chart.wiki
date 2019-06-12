@@ -422,7 +422,9 @@ push를 하려고 하자 이러한 메시지가 뜹니다<br>
 로컬의 branch에서 작업한 내용을 push하기 위해서는 remote 저장소에 새로운 branch를 트래킹할 upstream branch를 만들어야 하는데요<br>
 
 
-여기 이 명령어`git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고 로컬의 branch와 이 remote branch를 연결시킵니다<br>
+여기 이 명령어 `git push --set-upstream origin jinsun`를 통해서 “origin”이라는 이름을 가진 원격 저장소에 jinsun이라는 remote branch를 만들고 로컬의 branch와 이 remote branch를 연결시킵니다<br>
+
+_`git push --set-upstream origin jinsun`을 `git push -u origin jinsun`으로 줄여서도 쓸 수 있습니다!<br>_
 
 그리고 변경 사항까지 origin이라는 원격 저장소의 jinsun branch에 push합니다<br>
 
@@ -496,11 +498,15 @@ git branch -vv
 </details>
 [리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
 
-## 7. Pull Request 날리기
-
-## 8. master branch에 merge해보기
+## 7. master branch에 merge해보기
 [Git - 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
 
+```bash
+git log --pretty=format:"%h %s" --graph
+```
+로 병합 로그를 살펴봅시다!
+
+## 8. Pull Request 날리기
 
 
 
