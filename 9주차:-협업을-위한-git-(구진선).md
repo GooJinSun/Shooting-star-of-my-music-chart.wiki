@@ -230,12 +230,12 @@ git checkout jinsun(branch_name)
 
 위의 두 명령어 **(새로운 브랜치를 만들고, 그 브랜치로 이동하기)** 를 하나의 명령어로 줄여서 사용할 수도 있습니다
 ```bash
-git checkout -b jinsun[branch_name]
+git checkout -b jinsun(branch_name)
 ```
 
 그리고 브랜치를 **삭제** 하기 위해서는, 다음과 같은 명령어를 사용하면 됩니다
 ```bash
-git git branch -d jinsun[branch_name]
+git git branch -d jinsun(branch_name)
 ```
 
 <br>
@@ -321,6 +321,8 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 2. 레포 이름(Repository Name)과 설명(Description), public/private, Readme file 초기 설정등을 포함한 선택 정보들을 입력하고, Create Repository 버튼을 눌러주세요. `.gitignore` 파일도 바로 생성할 수 있습니다!
 3. 함께 협업할 Github 레포가 완성되었습니다!
 
+<br>
+
 ## 2. 팀원을 Collaborator로 추가하기
 
 구글 드라이브를 사용해보셨다면, 처음 공유 파일이나 폴더를 만들고 작성 권한을 주기 위해 공유할 사람들을 추가해 보셨을텐데요, Github도 마찬가지입니다<br>
@@ -340,8 +342,8 @@ public으로 공개된 레포의 코드들을 모두 열람할 수 있지만,<br
 여러분 모두가 초대장에 승낙하는 동안, 저는 프로젝트 초기 설정을 해보도록 할게요<br>
 
 1. 생성한 레포를 데스크탑에 clone합니다(clone방법은 다음 [Gihub 레포를 데스크탑에 clone하기 참고])
-2. clone한 폴더로 이동합니다 `cd Test`
-2. Django 프로젝트 시작하기  `django-admin startproject Test .`
+2. clone한 폴더로 이동합니다 `cd GitSeminar`
+2. Django 프로젝트 시작하기  `django-admin startproject GitSeminar .`
 > **  . **을 하는 것을 잊지 마세요!!
 3. 프로젝트의 언어와 시간대를 한국으로 맞춥니다
 4. `README` 파일과 `.gitignore` 파일을 작성합니다
@@ -448,6 +450,10 @@ Branch 'jinsun' set up to track remote branch 'jinsun' from 'origin'.
 
 push를 하는데 성공했습니다!
 
+
+***
+
+
 <details>
   <summary>로컬의 브랜치를 리모트 저장소에도 만들고 연결하기</summary>
   <br>
@@ -460,8 +466,19 @@ git push origin feature-01
 리모트 브랜치와 로컬 브랜치 연결하기
 
 ```bash
-git branch —set-upstream-to origin/feature-01
+git branch —set-upstream-to origin feature-01
 ```
+
+리모트 브랜치를 만들고 로컬 브랜치 연결하기
+
+```bash
+git push -u origin feature-01
+
+또는 
+
+git push —set-upstream-to feature-01
+```
+
 </details>
 
 <details>
@@ -478,25 +495,19 @@ git branch -r
 ```bash
 git branch -a
 ```
-
-git pull과 git fetch의 차이점
-
-<ul>
-  <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
-  <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
-</ul>
-
 </details>
 
 <details>
   <summary>로컬의 모든 branch의 upstream branch 체크하기</summary>
+
 ```bash
 git branch -vv
 ```
 를 통해 로컬의 브랜치와 리모트 저장소의 브랜치가 어떻게 연결되어있는지를 살펴볼 수 있습니다
 
 </details>
-[리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
+
+[참고 - 리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
 
 ## 7. master branch에 merge해보기
 [Git - 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
@@ -506,11 +517,21 @@ git log --pretty=format:"%h %s" --graph
 ```
 로 병합 로그를 살펴봅시다!
 
+
+<details>
+  <summary>git pull과 git fetch의 차이점</summary>
+  <ul>
+    <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
+    <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
+  </ul>
+</details>
+
+
 ## 8. Pull Request 날리기
 
 
 
 # 참고자료
-[Git - Book](https://git-scm.com/book/ko/v2)
-[git 간편 안내서](https://rogerdudler.github.io/git-guide/index.ko.html)
-[A Visual Git Reference](http://marklodato.github.io/visual-git-guide/index-ko.html)
+[Git - Book](https://git-scm.com/book/ko/v2) <br>
+[git 간편 안내서](https://rogerdudler.github.io/git-guide/index.ko.html)<br>
+[A Visual Git Reference](http://marklodato.github.io/visual-git-guide/index-ko.html)<br>
