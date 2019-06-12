@@ -78,7 +78,7 @@ git push
   <a href="https://help.github.com/en/articles/fork-a-repo">[참고] fork a repo</a>
 </details>
 
-그리고 우리는 포크된 저장소([github-username/snulion7th)를 `git clone ~~~` 명령어를 통해 각자의 컴퓨터(local)에 이 저장소를 저장했고,<br>
+그리고 우리는 포크된 저장소([github-username/snulion7th)를 `git clone <repository URL>` 명령어를 통해 각자의 컴퓨터(local)에 이 저장소를 저장했고,<br>
 계속해서 각자의 컴퓨터에 있는 저장소, 즉 **로컬 저장소**와 Github에 올려진 이 저장소, 즉 **원격 저장소**를 지속적으로 동기화시키고 있습니다<br>
 
 여기서 잠깐 **로컬 저장소**와 **원격 저장소**의 개념에 대해 짚고 넘어가려고 합니다<br>
@@ -311,9 +311,11 @@ commit에도 의미가 있는 것처럼, 브랜치도 의미를 담아 사용하
 실제 개발 협업 과정을 _간략하게_ 실습해 보도록 하겠습니다<br>
 저를 포함한 여러분 모두가 **하나의 팀으로 개발한다는 가정** 하에 진행해보도록 할게요!<br>
 
+> 실습 시작 전 (add, commit, push) branch, checkout, merge, pull 만 알아두기!!!
+
 <br> 
 
-## 1. Gihub에 레포(저장소) 만들기
+## 1. Github에 레포(저장소) 만들기
 
 먼저 제가 처음 레포를 만들기로 한 팀원이라고 가정하고, 개발 프로젝트를 함께 진행할 저장소를 Github에 만들어보겠습니다<br>
 
@@ -504,8 +506,37 @@ git branch -vv
 
 [[참고] 리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
 
-## 7. master branch에 merge해보기
-[Git - 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
+<br>
+
+## 7. Pull Request 날리고, `master branch`에 병합하기
+
+각자의 브랜치에서 맡은 개발을 하고, github 레포에 코드를 올릴 수 있게 되었습니다<br>
+이제 각자 개발했던 코드 중 **안정적인 버전의** 코드를 `master` branch에 합쳐 보아야겠죠?<br>
+이 부분은 따라하지 마시고 그냥 보면 됩니다!!
+
+<br>
+
+1. github 레포의 메인(code tab)에서 **new pull request** 버튼을 눌러줍니다
+2. 병합을 원하는 브랜치(base, compare)를 선택합니다
+> base 브랜치 **에** compare 브랜치를 병합하는 것입니다
+3. 내용을 확인하고 **create a pull request** 버튼을 누릅니다
+4. **Title / comment** 을 필요시에 작성하고 pull request를 날립니다
+5. 팀의 규칙에 따라 팀원 몇명이 확인 후에, 충돌(conflict)이 있다면 해결하고 병합을 합니다!
+
+<br>
+
+이제 `master` 브랜치에 하나의 앱이 병합되었습니다<br>
+하지만 github에서, 리모트 저장소에서 병합이 된 것이 아니기 때문에 로컬 저장소에 받아와서 작업을 시작해야겠죠?<br>
+그리고 안정적 버전의 `master` 브랜치 코드를 작업하던 각자의 브랜치에 합치고 나서 개발을 시작해 보도록 하겠습니다 <br>
+_`master`브랜치에 바뀐 코드가 앞으로의 작업에 영향을 줄 수도 있으니까요!_ <br>
+
+`git status`로 커밋하지 않은 수정 사항, 현재 브랜치를 확인한 뒤에, <br>
+
+리모트 저장소의 `master` 브랜치에 있는 코드를, 현재 작업하고 있는 로컬 브랜치에 가져오고 병합합니다
+```bash
+git pull origin master
+```
+
 
 ```bash
 git log --pretty=format:"%h %s" --graph
@@ -514,19 +545,28 @@ git log --pretty=format:"%h %s" --graph
 
 
 <details>
-  <summary>git pull과 git fetch의 차이점</summary>
+  <summary>`git pull` 과 `git fetch`</summary>
+  <br>
+  리모트 저장소의 소스를 로컬 저장소로 가져오는 방법에는 `git pull` 말고도 `git fetch`도 있는데요,<br>
+  그 차이를 간단히 살펴보고, 적절한 상황에서 사용해 보아요!
   <ul>
-    <li><strong>Pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>Merge 작업까지</strong> 통합하여 수행한다</li>
-    <li><strong>Fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>Merge 작업을 하지는 않는다</strong></li>
+    <li><strong>pull</strong> : 리모트 저장소의 소스를 로컬 저장소로 가져온다! 또한 현재 작업중인 소스들의 <strong>merge 작업까지</strong> 통합하여 수행한다</li>
+    <li><strong>fetch</strong> : 중앙 저장소의 소스를 로컬 저장소로 가져온다!  그러나 현재 작업중인 소스들을 변경하는 <strong>merge 작업을 하지는 않는다</strong></li>
   </ul>
 </details>
 
+[[참고] 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
 
-## 8. Pull Request 날리기
 
+## 그 외 알아두면 좋은 것들
+- [github] issue
+- [github] insights
+- [github] project dashboard
+- [trello] 업무 분배 / 업무 진행 상황 공유
 
 
 # 참고자료
 [Git - Book](https://git-scm.com/book/ko/v2) <br>
 [git 간편 안내서](https://rogerdudler.github.io/git-guide/index.ko.html)<br>
 [A Visual Git Reference](http://marklodato.github.io/visual-git-guide/index-ko.html)<br>
+[초심자를 위한 Github 협업 튜토리얼](https://milooy.wordpress.com/2017/06/21/working-together-with-github-tutorial/)<br>
