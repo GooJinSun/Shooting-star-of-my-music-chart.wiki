@@ -450,12 +450,10 @@ Branch 'jinsun' set up to track remote branch 'jinsun' from 'origin'.
 
 push를 하는데 성공했습니다!
 
-
-***
-
+<br>
 
 <details>
-  <summary>로컬의 브랜치를 리모트 저장소에도 만들고 연결하기</summary>
+  <summary>리모트 브랜치와 관련된 git 명령어들</summary>
   <br>
 리모트 브랜치 만들기
 
@@ -479,11 +477,8 @@ git push -u origin feature-01
 git push —set-upstream-to feature-01
 ```
 
-</details>
+<br>
 
-<details>
-  <summary>서버에 올려진 다른 브랜치들을 로컬에서 확인하기</summary>
-  <br>
 원격 저장소의 브랜치 목록 확인
 
 ```bash
@@ -495,10 +490,10 @@ git branch -r
 ```bash
 git branch -a
 ```
-</details>
 
-<details>
-  <summary>로컬의 모든 branch의 upstream branch 체크하기</summary>
+<br>
+
+로컬의 모든 branch의 upstream branch 체크하기
 
 ```bash
 git branch -vv
@@ -507,7 +502,7 @@ git branch -vv
 
 </details>
 
-[참고 - 리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
+[[참고] 리모트 브랜치 생성 및 삭제](https://trustyoo86.github.io/git/2017/11/28/git-remote-branch-create.html)
 
 ## 7. master branch에 merge해보기
 [Git - 브랜치와 Merge 의 기초](https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88)
